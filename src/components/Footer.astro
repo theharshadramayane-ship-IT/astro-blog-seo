@@ -1,5 +1,28 @@
-<footer class="border-t border-gray-200 dark:border-gray-800 mt-auto">
+<footer class="border-t border-gray-200 dark:border-gray-800 mt-auto relative">
   <div class="container mx-auto px-4 py-8 max-w-4xl text-center text-sm text-gray-500 dark:text-gray-400">
     <p>&copy; {new Date().getFullYear()} Dev Blog. Built with Astro and Tailwind CSS.</p>
   </div>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="hidden fixed bottom-8 right-8 bg-gray-800 dark:bg-gray-200 text-white dark:text-gray-900 p-3 rounded-full shadow-lg hover:scale-110 transition-transform">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+  </button>
 </footer>
+
+<script>
+  const backToTopBtn = document.getElementById('back-to-top');
+  
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      backToTopBtn?.classList.remove('hidden');
+    } else {
+      backToTopBtn?.classList.add('hidden');
+    }
+  });
+
+  backToTopBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
