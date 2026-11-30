@@ -13,43 +13,59 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content, headings } = await post.render();
 
-// Calculate reading time based on word count (average 200 words per minute)
 const wordCount = post.body.split(/\s+/).length;
 const readingTime = Math.ceil(wordCount / 200);
+
+// Filter headings for the Table of Contents (H2 and H3 only)
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description}>
 	<Header />
-	<main class="container mx-auto px-4 py-12 max-w-3xl flex-grow">
+	<main class="container mx-auto px-4 py-12 max-w-5xl flex-grow">
 		<a href="/blog" class="text-blue-600 dark:text-blue-400 hover:underline mb-8 inline-block">&larr; Back to Articles</a>
 		
-		<article>
-			<header class="mb-8">
-				<h1 class="text-4xl font-extrabold mb-4">{post.data.title}</h1>
-				<div class="flex flex-wrap items-center gap-4 text-sm text-gray-500 mb-4">
-					<time datetime={post.data.pubDate.toISOString()}>
-						{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-					</time>
-					<span class="flex items-center gap-1">
-						<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-						</svg>
-						{readingTime} min read
-					</span>
-					<div class="flex gap-2">
-						{post.data.tags.map(tag => (
-							<span class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-xs">{tag}</span>
-						))}
+		<div class="flex flex-col lg:flex-row gap-12">
+			<!-- Main Article Content -->
+			<article class="lg:w-3/4">
+				<header class="mb-8">
+					<h1 class="text-4xl font-extrabold mb-4">{post.data.title}</h1>
+					<div class="flex flex-wrap items-center gap-4 text-sm text-gray-500 mb-4">
+						<time datetime={post.data.pubDate.toISOString()}>
+							{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+						</time>
+						<span class="flex items-center gap-1">
+							<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+							</svg>
+							{readingTime} min read
+						</span>
 					</div>
+				</header>
+				
+				<div class="prose prose-lg dark:prose-invert max-w-none">
+					<Content />
 				</div>
-			</header>
-			
-			<div class="prose prose-lg dark:prose-invert max-w-none">
-				<Content />
-			</div>
-		</article>
+			</article>
+
+			<!-- Table of Contents (Sticky Sidebar) -->
+			<aside class="lg:w-1/4 hidden lg:block">
+				<div class="sticky top-12 bg-gray-50 dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700">
+					<h3 class="text-lg font-bold mb-4">Table of Contents</h3>
+					<ul class="space-y-3 text-sm">
+						{toc.map((heading) => (
+							<li class={heading.depth === 3 ? 'ml-4' : ''}>
+								<a href={`#${heading.slug}`} class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+									{heading.text}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			</aside>
+		</div>
 	</main>
 	<Footer />
 </BaseLayout>
