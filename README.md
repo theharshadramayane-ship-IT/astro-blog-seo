@@ -1,43 +1,26 @@
-# Astro Starter Kit: Minimal
+# Astro SEO Blog
 
-```sh
-npm create astro@latest -- --template minimal
-```
+A high-performance, SEO-optimized blog built with Astro and Tailwind CSS.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Core Features
+- **Content Collections:** Type-safe Markdown management using Zod schemas.
+- **Dynamic Routing:** Automatic static generation for all blog posts.
+- **SEO Optimized:** Dynamic Open Graph meta tags, XML Sitemap, and RSS Feed.
+- **Table of Contents:** Automatically generated from article headings.
+- **Dark/Light Mode:** Seamless theme switching using local storage.
+- **Reading Time:** Calculated dynamically based on word count.
+- **Syntax Highlighting:** Integrated Shiki for beautiful code blocks.
 
-## 🚀 Project Structure
+## Tech Stack
+- Astro
+- Tailwind CSS
+- TypeScript
+- Markdown/MDX
 
-Inside of your Astro project, you'll see the following folders and files:
+## Getting Started
+1. `npm install`
+2. `npm run dev`
+3. Open `http://localhost:4321`
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Architecture
+The project uses Astro's zero-JS philosophy. Pages are statically generated at build time, ensuring blazing-fast load speeds and perfect Core Web Vitals scores.
