@@ -14,6 +14,10 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await post.render();
+
+// Calculate reading time based on word count (average 200 words per minute)
+const wordCount = post.body.split(/\s+/).length;
+const readingTime = Math.ceil(wordCount / 200);
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description}>
@@ -24,10 +28,16 @@ const { Content } = await post.render();
 		<article>
 			<header class="mb-8">
 				<h1 class="text-4xl font-extrabold mb-4">{post.data.title}</h1>
-				<div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+				<div class="flex flex-wrap items-center gap-4 text-sm text-gray-500 mb-4">
 					<time datetime={post.data.pubDate.toISOString()}>
 						{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
 					</time>
+					<span class="flex items-center gap-1">
+						<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+						</svg>
+						{readingTime} min read
+					</span>
 					<div class="flex gap-2">
 						{post.data.tags.map(tag => (
 							<span class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-xs">{tag}</span>
@@ -36,7 +46,6 @@ const { Content } = await post.render();
 				</div>
 			</header>
 			
-			<!-- This is where the Markdown content is rendered -->
 			<div class="prose prose-lg dark:prose-invert max-w-none">
 				<Content />
 			</div>
