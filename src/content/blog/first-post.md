@@ -18,3 +18,6 @@ Astro flips the script. By default, it generates pure HTML. Zero JavaScript is s
 ### Partial Hydration
 
 This concept is called Islands Architecture. You can keep the entire page static, and only hydrate the specific components that need interactivity, like a search bar or a comment section.
+
+const greeting = "Hello World";
+console.log(greeting);
